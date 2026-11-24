@@ -67,7 +67,7 @@ export default function projects() {
       ${projectData(list)}
       ${lightbox()}
     `,
-    cta: { title: 'Have a project *in mind?*', text: 'Whether it’s a single slab or an entire site, we’d love to hear about it. Get a free, detailed estimate from our team.' },
+    cta: { title: 'Have a project *in mind?*', text: 'Whether it’s a single slab or an entire site, we’d love to hear about it. Tell us about your project and our team will follow up.' },
   };
 }
 

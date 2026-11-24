@@ -33,7 +33,7 @@ function hero() {
       <h1 class="hero__title">${hero.title.map((line, i) => html`<span class="hero__line"><span class="${cx('hero__line-inner', i === hero.title.length - 1 && 'hl')}" style="--i:${i}">${line}</span></span>`)}</h1>
       <p class="hero__text">${hero.text}</p>
       <div class="hero__actions">
-        ${btn('Get a Free Estimate', url('contact/'), { size: 'lg' })}
+        ${btn('Contact Us', url('contact/'), { size: 'lg' })}
         ${btn('View Our Work', url('projects/'), { variant: 'ghost', size: 'lg', iconName: 'arrowUpRight' })}
       </div>
     </div>
@@ -155,12 +155,12 @@ function splitCards() {
 
 function contact() {
   const { site } = ctx;
-  return html`<section class="section section--ink contact-block" id="estimate">
+  return html`<section class="section section--ink contact-block" id="project-form">
     <div class="container contact-block__grid">
       <div class="contact-block__info" data-reveal>
         ${eyebrow('Get In Touch', true)}
         <h2 class="h2">Let’s talk about <span class="hl">your project.</span></h2>
-        <p class="contact-block__lead">Call, email or send us a few details. We’ll follow up to schedule a site visit and put together a free, no-obligation estimate.</p>
+        <p class="contact-block__lead">Call, email or send us a few details about your project, and our team will follow up to talk through the scope, schedule and next steps.</p>
         ${contactList({ hours: false })}
         <div class="contact-block__map">
           ${utahMap()}
@@ -172,7 +172,7 @@ function contact() {
       </div>
       <div class="form-card" data-reveal style="--d:1">
         <div class="form-card__head">
-          <h3 class="form-card__title">Request a free estimate</h3>
+          <h3 class="form-card__title">Tell us about your project</h3>
           <p>Fields marked <span class="req">*</span> are required.</p>
         </div>
         ${estimateForm({ compact: true, prefix: 'quick' })}
@@ -193,7 +193,7 @@ export default function home() {
     head: html`<link rel="preload" as="image" href="${poster.src}" imagesrcset="${poster.srcset}" imagesizes="100vw" fetchpriority="high">`,
     body: html`
       ${hero()}
-      ${ticker([...list.map((s) => s.menuName), 'Free Estimates'])}
+      ${ticker(list.map((s) => s.menuName))}
       ${intro()}
       ${statsBand()}
       ${services()}

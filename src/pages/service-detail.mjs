@@ -18,7 +18,7 @@ function servicePage(s, index) {
   return {
     path: `services/${s.slug}/`,
     title: `${s.name} in ${site.region}`,
-    description: `${s.short} ${site.name} serves ${site.serviceAreaLabel}. Request a free estimate.`,
+    description: `${s.short} ${site.name} serves ${site.serviceAreaLabel}.`,
     crumbs,
     jsonLd: [
       {
@@ -40,7 +40,7 @@ function servicePage(s, index) {
         title: s.name,
         text: s.short,
         crumbs,
-        actions: html`${btn('Get a Free Estimate', url('contact/'))}${btn(`Call ${site.phone}`, telHref(site.phone), { variant: 'ghost', iconName: 'phone' })}`,
+        actions: html`${btn('Contact Us', url('contact/'))}${btn(`Call ${site.phone}`, telHref(site.phone), { variant: 'ghost', iconName: 'phone' })}`,
       })}
 
       <section class="section section--paper detail-intro">

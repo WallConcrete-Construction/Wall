@@ -24,7 +24,7 @@ export const why = [
 
 export const process = [
   { icon: 'chat', title: 'Consult & site visit', text: 'We walk the site, review plans and talk through your goals, timeline and budget.' },
-  { icon: 'clipboard', title: 'Detailed estimate', text: 'You get a clear, itemized proposal — no vague lump sums or surprise change orders.' },
+  { icon: 'clipboard', title: 'Detailed proposal', text: 'You get a clear, itemized proposal — no vague lump sums or surprise change orders.' },
   { icon: 'truck', title: 'Prep, form & pour', text: 'Forms, rebar and embeds are set and inspected before the trucks roll.' },
   { icon: 'checkCircle', title: 'Finish & walkthrough', text: 'We finish, cure and clean up, then walk the project with you to make sure it’s right.' },
 ];
@@ -55,7 +55,6 @@ export const safety = [
 ];
 
 export const generalFaqs = [
-  { q: 'Do you offer free estimates?', a: 'Yes. Tell us about your project through the form or give us a call and we will set up a time to look at the site and provide a free, detailed estimate.' },
   { q: 'What kinds of projects do you take on?', a: 'Virtually every type of concrete construction: industrial plants, coal mines and material handling facilities, federal and state highways, national parks, bridge deck and barrier repair, water tanks, water and sewer treatment plants, power plants and compressor sites. Not sure if your project fits? Give us a call.' },
   { q: 'Are you licensed?', a: 'Yes. We’re licensed in the State of Utah as a B100 General Building and E100 General Engineering contractor.' },
   { q: 'What areas do you serve?', a: 'We’re based in {city}, Utah, and take on projects across {area}. If you are not sure whether we cover your location, just ask.' },

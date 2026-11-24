@@ -38,7 +38,7 @@ function megaMenu() {
       </a></li>`)}</ul>
       <a class="mega__feature" href="${url('contact/')}">
         ${img(ctx.photos.shared.servicesMenu, { sizes: '320px' })}
-        <span class="mega__feature-body"><small>Free estimates</small><strong>Tell us about your project</strong><span class="link-arrow">Get started ${icon('arrowRight', { size: 18 })}</span></span>
+        <span class="mega__feature-body"><small>Get in touch</small><strong>Tell us about your project</strong><span class="link-arrow">Get started ${icon('arrowRight', { size: 18 })}</span></span>
       </a>
     </div>
   </div>`;
@@ -133,7 +133,7 @@ function footer(page) {
           <li>${icon('pin', { size: 18 })}<span><a href="${mapsHref()}" target="_blank" rel="noopener">${addressLine()}</a>${site.mailingAddress ? html`<small class="footer__mailing">Mailing: ${site.mailingAddress}</small>` : ''}</span></li>
           <li>${icon('clock', { size: 18 })}<span>${site.hours[0].days}: ${site.hours[0].time}</span></li>
         </ul>
-        ${btn('Request an Estimate', url('contact/'), { variant: 'primary', size: 'sm' })}
+        ${btn('Contact Us', url('contact/'), { variant: 'primary', size: 'sm' })}
       </div>
     </div>
     <div class="container footer__areas">

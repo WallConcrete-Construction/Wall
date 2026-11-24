@@ -17,8 +17,8 @@ export default function contact() {
   ];
   return {
     path: 'contact/',
-    title: 'Contact & Free Estimates',
-    description: `Request a free concrete estimate from ${site.name}. Call ${site.phone} or send us your project details online.`,
+    title: 'Contact Us',
+    description: `Contact ${site.name}. Call ${site.phone} or send us your project details online.`,
     crumbs,
     jsonLd: [faqJsonLd(faqs)],
     bodyClass: 'page--contact',
@@ -28,7 +28,7 @@ export default function contact() {
         image: ctx.photos.contact.banner,
         eyebrow: 'Contact Us',
         title: 'Let’s build something *solid together.*',
-        text: 'Tell us about your project and we’ll get back to you with a free, detailed estimate.',
+        text: 'Tell us about your project and our team will get back to you.',
         crumbs,
       })}
 
@@ -43,13 +43,13 @@ export default function contact() {
         </div>
       </section>
 
-      <section class="section section--paper contact-main" id="estimate">
+      <section class="section section--paper contact-main" id="project-form">
         <div class="container contact-main__grid">
           <div class="form-card form-card--light" data-reveal>
             <div class="form-card__head">
-              ${eyebrow('Free Estimate')}
-              <h2 class="h2 h2--sm">Request your <span class="hl">free estimate</span></h2>
-              <p>Share as much as you can — plans, photos and measurements help us give you an accurate number. Fields marked <span class="req">*</span> are required.</p>
+              ${eyebrow('Project Inquiry')}
+              <h2 class="h2 h2--sm">Tell us about <span class="hl">your project</span></h2>
+              <p>Share as much as you can — plans, photos and measurements help us understand your project. Fields marked <span class="req">*</span> are required.</p>
             </div>
             ${estimateForm()}
           </div>
@@ -59,7 +59,7 @@ export default function contact() {
               <ol class="steps steps--light">
                 <li><span>01</span><div><strong>We review your request</strong><p>A member of our team looks over the details you send.</p></div></li>
                 <li><span>02</span><div><strong>We schedule a site visit</strong><p>We’ll call to set up a time to see the site and answer questions.</p></div></li>
-                <li><span>03</span><div><strong>You get a detailed estimate</strong><p>Clear, itemized pricing and a realistic schedule.</p></div></li>
+                <li><span>03</span><div><strong>We follow up with next steps</strong><p>A clear proposal, a realistic schedule and answers to your questions.</p></div></li>
               </ol>
             </div>
             <div class="aside-card">

@@ -28,13 +28,13 @@ npm run build   # production build into ./dist
 
 | URL | Source |
 | --- | --- |
-| `/` | `src/pages/index.mjs`: hero slideshow, intro, stats, services, why us, project carousel, process, safety/careers, estimate form |
+| `/` | `src/pages/index.mjs`: hero slideshow, intro, stats, services, why us, project carousel, process, safety/careers, project inquiry form |
 | `/about/` | `src/pages/about.mjs`: story, mission, values, safety, who we serve, service area |
 | `/services/` | `src/pages/services.mjs`: all services overview |
 | `/services/<slug>/` | `src/pages/service-detail.mjs`: one page per service, generated from `content/services.json` |
 | `/projects/` | `src/pages/projects.mjs`: filterable portfolio with a project lightbox |
 | `/careers/` | `src/pages/careers.mjs`: benefits, open positions, online application |
-| `/contact/` | `src/pages/contact.mjs`: estimate request form, contact cards, map, FAQ |
+| `/contact/` | `src/pages/contact.mjs`: project inquiry form, contact cards, map, FAQ |
 | `/privacy/` | `src/pages/privacy.mjs`: privacy policy |
 | `404.html` | `src/pages/404.mjs` |
 
@@ -103,11 +103,11 @@ The client hasn't provided every business detail yet, so placeholders fill the g
 - [ ] **Logo.** A placeholder "W" mark was designed for this build. If the client has a logo, swap it in `src/lib/icons.mjs` (`logoMark`), `public/favicon.svg` and the PNG icons.
 - [ ] **Privacy policy.** A general template. Have the client review it.
 
-## Forms (estimate requests and job applications)
+## Forms (project inquiries and job applications)
 
 The forms post to any form-handling service; no server code is needed. The recommended option is **[Formspree](https://formspree.io)** (free tier available):
 
-1. Create two forms in Formspree, one for "Estimate requests" and one for "Job applications".
+1. Create two forms in Formspree, one for "Project inquiries" and one for "Job applications".
 2. Paste their endpoints into Pages CMS under **Company Info → Form delivery**, or directly into `content/settings.json` (`forms.estimate` and `forms.careers`).
 3. For file uploads (plans, photos, resumes), make sure the form plan supports attachments.
 
@@ -194,7 +194,7 @@ scripts/
 ## Features at a glance
 
 - **Hero:** full-screen video slideshow with Ken Burns motion, progress tabs, pause/play, swipe, and an auto-pause when off screen.
-- **Navigation:** sticky header that turns solid on scroll and hides on scroll down; services mega menu; full-screen mobile menu; "Call / Free Estimate" bar on phones.
+- **Navigation:** sticky header that turns solid on scroll and hides on scroll down; services mega menu; full-screen mobile menu; "Call Now" bar on phones.
 - **Animation and media:** scroll-reveal animations, animated stat counters, a job-site video on the Laser Screed page.
 - **Projects:** draggable project carousel, filterable portfolio (shareable `?service=` URLs), and a project lightbox with keyboard, swipe and deep links (`#project-slug`).
 - **Content:** animated FAQ accordions, service-area map, Google Map embed.

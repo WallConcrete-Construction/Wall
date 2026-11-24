@@ -191,7 +191,7 @@ export function processSection({ tone = 'steel' } = {}) {
 
 export function ctaBand({
   title = 'Ready to *break ground?*',
-  text = 'Tell us about your project and we’ll get back to you with a free, detailed estimate. No pressure, no vague numbers.',
+  text = 'Tell us about your project and our team will follow up to talk through the scope, schedule and next steps.',
   image = ctx.photos.shared.bottomBanner,
 } = {}) {
   const { phone } = ctx.site;
@@ -205,7 +205,7 @@ export function ctaBand({
         <p class="cta-band__text">${text}</p>
       </div>
       <div class="cta-band__actions">
-        ${btn('Get a Free Estimate', url('contact/'), { size: 'lg' })}
+        ${btn('Contact Us', url('contact/'), { size: 'lg' })}
         <a class="phone-link" href="${telHref(phone)}"><span class="phone-link__icon">${icon('phone', { size: 20 })}</span><span><small>Or call us</small><strong>${phone}</strong></span></a>
       </div>
     </div>
@@ -326,9 +326,9 @@ export function estimateForm({ compact = false, prefix = 'est' } = {}) {
   const serviceNames = [...services.map((s) => s.menuName), 'Other'];
   return formShell({
     endpoint: site.forms.estimate,
-    subject: `New estimate request — ${site.name}`,
-    formName: 'Estimate request',
-    submit: compact ? 'Request My Estimate' : 'Request My Free Estimate',
+    subject: `New project inquiry — ${site.name}`,
+    formName: 'Project inquiry',
+    submit: 'Send Project Details',
     success: 'We’ve received your request. A member of our team will reach out soon to talk about your project.',
     body: html`
       ${field({ id: id('name'), name: 'name', label: 'Full name', required: true, autocomplete: 'name' })}

@@ -395,7 +395,7 @@ content:
         description: Form service addresses (e.g. Formspree) that email you each submission. Ask your web developer before changing these.
         type: object
         fields:
-          - { name: estimate, label: Estimate request form, type: string }
+          - { name: estimate, label: Project inquiry form, type: string }
           - { name: careers, label: Job application form, type: string }
 
   # ---------------------------------------------------------------------------

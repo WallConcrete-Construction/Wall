@@ -20,10 +20,10 @@ export default function privacy() {
           <p class="prose__updated">Last updated: ${updated}</p>
           <p>${site.legalName} (“we,” “us,” or “our”) respects your privacy. This policy explains what information we collect through this website and how we use it.</p>
           <h2>Information we collect</h2>
-          <p>When you submit an estimate request, job application or other form, we collect the information you provide — such as your name, phone number, email address, project details, resume and any files you upload. Like most websites, our hosting provider may also automatically log basic technical information such as your IP address, browser type and the pages you visit.</p>
+          <p>When you submit a project inquiry, job application or other form, we collect the information you provide — such as your name, phone number, email address, project details, resume and any files you upload. Like most websites, our hosting provider may also automatically log basic technical information such as your IP address, browser type and the pages you visit.</p>
           <h2>How we use your information</h2>
           <ul>
-            <li>To respond to your inquiry and prepare estimates or proposals</li>
+            <li>To respond to your inquiry and prepare proposals</li>
             <li>To evaluate employment applications</li>
             <li>To schedule site visits and communicate about your project</li>
             <li>To operate, maintain and improve our website</li>

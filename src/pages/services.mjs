@@ -21,7 +21,7 @@ export default function services() {
         title: 'Full-service concrete, *start to finish.*',
         text: 'Twelve specialties, one accountable team. We self-perform the work, so you get one schedule, one point of contact and consistent quality.',
         crumbs,
-        actions: html`${btn('Get a Free Estimate', url('contact/'))}`,
+        actions: html`${btn('Contact Us', url('contact/'))}`,
       })}
 
       <section class="section section--paper">
