@@ -1,7 +1,7 @@
 // Reusable page sections and UI pieces.
 import { html, raw, esc, cx } from './html.mjs';
 import { icon } from './icons.mjs';
-import { ctx, url, asset, telHref, serviceBySlug, imageMeta } from './ctx.mjs';
+import { ctx, url, absUrl, asset, telHref, serviceBySlug, imageMeta } from './ctx.mjs';
 import { process, why } from '../data/content.mjs';
 
 // Marks *words* for accent highlighting: fmt('Built *to last*')
@@ -215,6 +215,7 @@ export function ctaBand({
 export function socialLinks(cls = '') {
   const labels = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube' };
   const links = Object.entries(ctx.site.social).filter(([, href]) => href);
+  if (!links.length) return '';
   return html`<ul class="${cx('social', cls)}">${links.map(([key, href]) => html`<li><a href="${href}" target="_blank" rel="noopener" aria-label="${ctx.site.name} on ${labels[key]}">${icon(key, { size: 18 })}</a></li>`)}</ul>`;
 }
 
@@ -308,10 +309,27 @@ const fileField = ({ id, name, label, accept, hint, multiple = true }) => html`<
   </label>
 </div>`;
 
-const formShell = ({ endpoint, subject, formName, submit, success, body }) => html`<form class="form" data-form action="${endpoint}" method="POST" enctype="multipart/form-data" novalidate data-success="${success}" data-phone="${ctx.site.phone}" data-tel="${telHref(ctx.site.phone)}" data-email="${ctx.site.email}">
+// FormSubmit (formsubmit.co/<email or alias>) gets a normal form post, the way
+// it supports file uploads. It then sends the visitor back to `next`, where
+// `?sent=<key>` shows the thank-you message. Other services are posted in the background.
+const isFormSubmit = (endpoint) => {
+  try {
+    const u = new URL(endpoint);
+    return u.hostname === 'formsubmit.co' && !u.pathname.startsWith('/ajax/');
+  } catch {
+    return false;
+  }
+};
+
+const formShell = ({ endpoint, subject, formName, submit, success, body, sent, next }) => {
+  const native = isFormSubmit(endpoint);
+  return html`<form class="form" data-form action="${endpoint}" method="POST" enctype="multipart/form-data" novalidate data-success="${success}" data-sent="${sent}"${raw(native ? ' data-post="native"' : '')} data-phone="${ctx.site.phone}" data-tel="${telHref(ctx.site.phone)}" data-email="${ctx.site.email}">
   <input type="hidden" name="_subject" value="${subject}">
   <input type="hidden" name="form" value="${formName}">
-  <div class="form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  ${native ? html`<input type="hidden" name="_next" value="${absUrl(next)}">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">` : ''}
+  <div class="form__hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="${native ? '_honey' : '_gotcha'}" tabindex="-1" autocomplete="off"></label></div>
   <div class="form__grid">${body}</div>
   <div class="form__footer">
     <button class="btn btn--primary btn--lg" type="submit"><span>${submit}</span>${icon('arrowRight', { size: 18 })}</button>
@@ -319,6 +337,7 @@ const formShell = ({ endpoint, subject, formName, submit, success, body }) => ht
   </div>
   <div class="form__status" role="status" aria-live="polite"></div>
 </form>`;
+};
 
 export function estimateForm({ compact = false, prefix = 'est' } = {}) {
   const { site, services } = ctx;
@@ -330,6 +349,8 @@ export function estimateForm({ compact = false, prefix = 'est' } = {}) {
     formName: 'Project inquiry',
     submit: 'Send Project Details',
     success: 'We’ve received your request. A member of our team will reach out soon to talk about your project.',
+    sent: 'inquiry',
+    next: `${compact ? '' : 'contact/'}?sent=inquiry#project-form`,
     body: html`
       ${field({ id: id('name'), name: 'name', label: 'Full name', required: true, autocomplete: 'name' })}
       ${field({ id: id('phone'), name: 'phone', label: 'Phone', type: 'tel', required: true, autocomplete: 'tel' })}
@@ -342,7 +363,7 @@ export function estimateForm({ compact = false, prefix = 'est' } = {}) {
       ${compact ? '' : selectField({ id: id('timeline'), name: 'timeline', label: 'Ideal timeline', options: ['As soon as possible', 'Within 1–3 months', '3–6 months out', '6+ months out', 'Just budgeting / planning'] })}
       ${compact ? '' : selectField({ id: id('referral'), name: 'referral', label: 'How did you hear about us?', options: ['Google search', 'Referral / word of mouth', 'Saw a job site or truck', 'Social media', 'Repeat customer', 'Other'] })}
       ${textareaField({ id: id('details'), name: 'details', label: 'Project details', required: !compact, placeholder: 'Approximate size, scope, timeline or anything else we should know…' })}
-      ${compact ? '' : fileField({ id: id('files'), name: 'attachments', label: 'Plans or photos', accept: 'image/*,.pdf', hint: 'PDF, JPG or PNG — up to 10 MB each' })}
+      ${compact ? '' : fileField({ id: id('files'), name: 'attachments', label: 'Plans or photos', accept: 'image/*,.pdf', hint: 'PDF, JPG or PNG — up to 10 MB in total' })}
     `,
   });
 }
@@ -356,6 +377,8 @@ export function applicationForm({ positions }) {
     formName: 'Job application',
     submit: 'Submit Application',
     success: 'Your application has been received. We’ll review it and reach out if it’s a good fit.',
+    sent: 'application',
+    next: 'careers/?sent=application#apply',
     body: html`
       ${field({ id: id('first'), name: 'first_name', label: 'First name', required: true, autocomplete: 'given-name' })}
       ${field({ id: id('last'), name: 'last_name', label: 'Last name', required: true, autocomplete: 'family-name' })}

@@ -497,9 +497,9 @@ function initForms() {
       }
       if (v.typeMismatch && el.type === 'email') return 'Please enter a valid email address.';
       if (el.type === 'tel' && el.value && el.value.replace(/\D/g, '').length < 10) return 'Please enter a valid phone number, including area code.';
-      if (el.type === 'file') {
-        const big = [...el.files].find((f) => f.size > MAX_FILE);
-        if (big) return `${big.name} is larger than 10 MB.`;
+      if (el.type === 'file' && el.files.length) {
+        const total = [...el.files].reduce((sum, f) => sum + f.size, 0);
+        if (total > MAX_FILE) return el.files.length > 1 ? 'These files add up to more than 10 MB.' : `${el.files[0].name} is larger than 10 MB.`;
       }
       return el.checkValidity() ? '' : el.validationMessage;
     };
@@ -536,6 +536,49 @@ function initForms() {
       panel.focus();
     };
 
+    // Back from a FormSubmit post (?sent=<key>): show the thank-you in place of the form.
+    if (new URLSearchParams(location.search).get('sent') === form.dataset.sent) {
+      success();
+      history.replaceState(null, '', location.pathname + location.hash);
+      return;
+    }
+
+    // FormSubmit takes a normal form post. Checkbox groups go as one
+    // comma-separated field and multiple files as separate fields, so every value
+    // reaches the email. All of it is undone if the visitor comes back with Back.
+    const submitNatively = () => {
+      const added = [];
+      const disabled = [];
+      const groups = new Map();
+      $$('input[type="checkbox"]:checked', form).forEach((cb) => {
+        if ($$(`input[type="checkbox"][name="${cb.name}"]`, form).length > 1) groups.set(cb.name, [...(groups.get(cb.name) || []), cb.value]);
+      });
+      for (const [name, values] of groups) {
+        $$(`input[type="checkbox"][name="${name}"]`, form).forEach((cb) => disabled.push(cb));
+        added.push(Object.assign(document.createElement('input'), { type: 'hidden', name, value: values.join(', ') }));
+      }
+      if (typeof DataTransfer === 'function') {
+        $$('input[type="file"][multiple]', form).filter((input) => input.files.length > 1).forEach((input) => {
+          [...input.files].forEach((file, i) => {
+            const one = Object.assign(document.createElement('input'), { type: 'file', name: `${input.name}_${i + 1}`, hidden: true });
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            one.files = dt.files;
+            added.push(one);
+          });
+          disabled.push(input);
+        });
+      }
+      disabled.forEach((el) => { el.disabled = true; });
+      form.append(...added);
+      addEventListener('pageshow', () => {
+        added.forEach((el) => el.remove());
+        disabled.forEach((el) => { el.disabled = false; });
+        form.classList.remove('is-sending');
+      }, { once: true });
+      HTMLFormElement.prototype.submit.call(form);
+    };
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       status.textContent = '';
@@ -553,7 +596,7 @@ function initForms() {
         status.textContent = 'Please fix the highlighted fields and try again.';
         return;
       }
-      if ($('[name="_gotcha"]', form)?.value) return success(); // likely a bot
+      if ($('[name="_gotcha"], [name="_honey"]', form)?.value) return success(); // likely a bot
 
       const endpoint = form.getAttribute('action');
       if (!endpoint) {
@@ -562,6 +605,7 @@ function initForms() {
         return;
       }
       form.classList.add('is-sending');
+      if (form.dataset.post === 'native') return submitNatively();
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

@@ -14,13 +14,13 @@ export default {
   description: 'Concrete specialists based in Price, Utah.',
 
   // Production URL, no trailing slash. Used for canonical links, sitemap and social cards.
-  url: 'https://www.example.com', // PLACEHOLDER — the client's real domain
+  url: 'https://wallconcreteconstruction.com',
   // Set to '/sub-folder/' if the site is hosted somewhere other than the domain root.
   basePath: '/',
 
   // The site editor (Pages CMS) for this repository and branch. The /admin/ page
   // and the photo labels link to its sections, e.g. <cmsUrl>/file/photos.
-  cmsUrl: 'https://app.pagescms.org/kobybutler/wall/main',
+  cmsUrl: 'https://app.pagescms.org/wallconcrete-construction/wall/main',
 
   region: 'Utah',
   address: { street: '', city: 'Price', region: 'UT', zip: '' },
