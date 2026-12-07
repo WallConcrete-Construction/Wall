@@ -4,7 +4,7 @@ Marketing site for Wall Concrete & Construction, LLC, live at **[wallconcretecon
 
 - **Code:** this repository, owned by the company's GitHub organization.
 - **Hosting:** GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`.
-- **Content editing:** [Pages CMS](https://app.pagescms.org/wallconcrete-construction/wall/main).
+- **Content editing:** [Pages CMS](https://app.pagescms.org/github/WallConcrete-Construction/Wall/main).
 - **Forms:** FormSubmit, delivering to `wallconcrete@etv.net`.
 - **Domain and DNS:** Cloudflare.
 

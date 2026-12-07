@@ -20,7 +20,7 @@ export default {
 
   // The site editor (Pages CMS) for this repository and branch. The /admin/ page
   // and the photo labels link to its sections, e.g. <cmsUrl>/file/photos.
-  cmsUrl: 'https://app.pagescms.org/wallconcrete-construction/wall/main',
+  cmsUrl: 'https://app.pagescms.org/github/WallConcrete-Construction/Wall/main',
 
   region: 'Utah',
   address: { street: '', city: 'Price', region: 'UT', zip: '' },
